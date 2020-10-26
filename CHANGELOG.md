@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.4](https://gitlab.coko.foundation///compare/v0.1.3...v0.1.4) (2020-10-26)
+
+
+### Features
+
+* remove docs arg from cli to show canvas again ([e612e3a](https://gitlab.coko.foundation///commit/e612e3a953c9107ce6e99e96e44736e312b7f7f0))
+
 ### [0.1.3](https://gitlab.coko.foundation///compare/v0.1.2...v0.1.3) (2020-10-23)
 
 

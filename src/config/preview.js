@@ -42,5 +42,10 @@ addDecorator(storyFn => <MemoryRouter>{storyFn()}</MemoryRouter>)
   Run local preview.js file from app
 */
 
-// eslint-disable-next-line import/no-unresolved, import/first
-import 'appPreview' // defined as alias in webpack
+try {
+  // eslint-disable-next-line import/no-unresolved, global-require
+  require('appPreview') // defined as alias in webpack
+} catch (e) {
+  // console.error(e)
+  console.warn('Local preview.js not found.')
+}

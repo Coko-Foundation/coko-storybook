@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.6](https://gitlab.coko.foundation///compare/v0.1.5...v0.1.6) (2020-12-18)
+
+
+### Bug Fixes
+
+* fix preview.js not being parsed by babel ([57cb517](https://gitlab.coko.foundation///commit/57cb517b34839795511712ced76c2e01fe64f58d))
+
 ### [0.1.5](https://gitlab.coko.foundation///compare/v0.1.4...v0.1.5) (2020-12-18)
 
 

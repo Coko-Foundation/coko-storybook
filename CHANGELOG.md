@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.5](https://gitlab.coko.foundation///compare/v0.1.4...v0.1.5) (2020-12-18)
+
+
+### Features
+
+* make package zero config ([45240fe](https://gitlab.coko.foundation///commit/45240fe4bd9455ed8567c02cd67795a6db54676c))
+
 ### [0.1.4](https://gitlab.coko.foundation///compare/v0.1.3...v0.1.4) (2020-10-26)
 
 

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.1.0](https://gitlab.coko.foundation///compare/v1.0.0...v1.1.0) (2020-12-19)
+
+
+### Features
+
+* read md & mdx files in default folder ([4195234](https://gitlab.coko.foundation///commit/41952348f8bd976829c45e9b642b1d8590455bad))
+
 ## [1.0.0](https://gitlab.coko.foundation///compare/v0.1.6...v1.0.0) (2020-12-19)
 
 ### [0.1.6](https://gitlab.coko.foundation///compare/v0.1.5...v0.1.6) (2020-12-18)

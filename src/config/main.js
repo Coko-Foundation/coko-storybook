@@ -4,7 +4,7 @@ const merge = require('lodash/merge')
 const appRoot = require('app-root-path')
 
 const defaults = {
-  stories: [`${appRoot}/stories/**/*.stories.([tj]s|mdx?)`],
+  stories: [`${appRoot}/stories/**/*.stories.@(js|md|mdx)`],
   addons: [
     {
       name: '@storybook/addon-essentials',

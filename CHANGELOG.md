@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.2.0](https://gitlab.coko.foundation///compare/v1.1.0...v1.2.0) (2020-12-20)
+
+
+### Features
+
+* export docs blocks ([afd875c](https://gitlab.coko.foundation///commit/afd875c96dbb6302427b17c08b1552e1b2b3e305))
+
+
+### Bug Fixes
+
+* fix stories default file glob ([d54c595](https://gitlab.coko.foundation///commit/d54c595041042ca698458741127b66919ecb26c3))
+
 ## [1.1.0](https://gitlab.coko.foundation///compare/v1.0.0...v1.1.0) (2020-12-19)
 
 

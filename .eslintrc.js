@@ -1,4 +1,4 @@
-const { eslint } = require("@coko/lint");
+const { eslint } = require('@coko/lint')
 
 /**
  * You can edit the eslint config file here.
@@ -8,4 +8,4 @@ const { eslint } = require("@coko/lint");
  *
  */
 
-module.exports = eslint;
+module.exports = eslint

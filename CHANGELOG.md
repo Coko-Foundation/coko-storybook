@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.2.2](https://gitlab.coko.foundation///compare/v1.2.1...v1.2.2) (2021-01-26)
+
+
+### Bug Fixes
+
+* make runner script mac compatible ([fb3429f](https://gitlab.coko.foundation///commit/fb3429f6f0040fdaa615429301394fdb5fe6fd5c))
+
 ### [1.2.1](https://gitlab.coko.foundation///compare/v1.2.0...v1.2.1) (2020-12-20)
 
 ## [1.2.0](https://gitlab.coko.foundation///compare/v1.1.0...v1.2.0) (2020-12-20)

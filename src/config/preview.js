@@ -27,16 +27,18 @@ const GlobalStyle = createGlobalStyle`
   }
 `
 
-addDecorator(storyFn => (
+addDecorator(Story => (
   <ThemeProvider theme={theme}>
-    <>
-      <GlobalStyle />
-      {storyFn()}
-    </>
+    <GlobalStyle />
+    <Story />
   </ThemeProvider>
 ))
 
-addDecorator(storyFn => <MemoryRouter>{storyFn()}</MemoryRouter>)
+addDecorator(Story => (
+  <MemoryRouter>
+    <Story />
+  </MemoryRouter>
+))
 
 /*
   Run local preview.js file from app

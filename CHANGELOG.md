@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.3.0](https://gitlab.coko.foundation///compare/v1.2.2...v1.3.0) (2021-04-14)
+
+
+### Features
+
+* webpack 5 support ([865cf3d](https://gitlab.coko.foundation///commit/865cf3d29955d0f022421204e385b628d1608386))
+
+
+### Bug Fixes
+
+* fix webpack config for webpack 5 support ([c6196d4](https://gitlab.coko.foundation///commit/c6196d423b31f0718466597e0aa9d7ed4524a2f3))
+* turn backgrounds addon off ([f85cb9d](https://gitlab.coko.foundation///commit/f85cb9d6029b18c4259d887cdface3f871fc1b66))
+
 ### [1.2.2](https://gitlab.coko.foundation///compare/v1.2.1...v1.2.2) (2021-01-26)
 
 

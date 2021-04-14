@@ -18,9 +18,20 @@ module.exports = ({ config }) => {
     )
   }
 
+  const mjsRuleFix = {
+    test: /\.m?js/,
+    resolve: {
+      fullySpecified: false,
+    },
+  }
+
+  clonedConfig.module.rules = [mjsRuleFix, ...clonedConfig.module.rules]
+
   // define aliases so that you don't have to deal with dynamic imports
   clonedConfig.resolve.alias.appPreview = `${appRoot}/.storybook/preview`
   clonedConfig.resolve.alias.theme = `${appRoot}/app/theme`
+
+  clonedConfig.resolve.fallback.assert = require.resolve('assert')
 
   return clonedConfig
 }

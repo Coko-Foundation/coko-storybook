@@ -8,6 +8,9 @@ const defaults = {
   addons: [
     {
       name: '@storybook/addon-essentials',
+      options: {
+        backgrounds: false,
+      },
     },
   ],
   core: {

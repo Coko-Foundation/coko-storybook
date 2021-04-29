@@ -37,15 +37,21 @@ module.exports = ({ config }) => {
 
   if (localPreviewExists) {
     /* eslint-disable-next-line no-console */
-    console.log('Custom preview file app found')
+    console.log(`Local preview file will be loaded from ${localPreviewPath}`)
+  } else {
+    /* eslint-disable-next-line no-console */
+    console.log('No custom preview file found')
   }
 
   // look for theme file
-  const themePath = `${appRoot}${customThemePath || '/app/theme.js'}`
+  const themePath = `${appRoot}${`/${customThemePath}` || '/app/theme.js'}`
   const themeExists = fs.existsSync(themePath)
 
   if (!themeExists) {
     throw new Error(`Theme file not found at ${themePath}!`)
+  } else {
+    /* eslint-disable-next-line no-console */
+    console.log(`Theme will be loaded from ${themePath}`)
   }
 
   // define aliases so that you don't have to deal with dynamic imports

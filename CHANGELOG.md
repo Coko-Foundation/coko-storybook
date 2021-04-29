@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.4.1](https://gitlab.coko.foundation///compare/v1.4.0...v1.4.1) (2021-04-29)
+
+
+### Bug Fixes
+
+* handle custom theme path correctly ([f958b60](https://gitlab.coko.foundation///commit/f958b606058e6bad67917d8afc388af3de30c5ac))
+
 ## [1.4.0](https://gitlab.coko.foundation///compare/v1.3.1...v1.4.0) (2021-04-29)
 
 

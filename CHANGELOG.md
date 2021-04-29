@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.3.1](https://gitlab.coko.foundation///compare/v1.3.0...v1.3.1) (2021-04-29)
+
+
+### Bug Fixes
+
+* handle optional files gracefully ([a9752d4](https://gitlab.coko.foundation///commit/a9752d471ca3f789c0046a8d054cac8636a9e85d))
+
 ## [1.3.0](https://gitlab.coko.foundation///compare/v1.2.2...v1.3.0) (2021-04-14)
 
 

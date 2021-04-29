@@ -44,7 +44,9 @@ module.exports = ({ config }) => {
   }
 
   // look for theme file
-  const themePath = `${appRoot}${`/${customThemePath}` || '/app/theme.js'}`
+  const themePath = customThemePath
+    ? `${appRoot}/${customThemePath}`
+    : `${appRoot}/app/theme.js`
   const themeExists = fs.existsSync(themePath)
 
   if (!themeExists) {

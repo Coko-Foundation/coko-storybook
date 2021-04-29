@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.4.0](https://gitlab.coko.foundation///compare/v1.3.1...v1.4.0) (2021-04-29)
+
+
+### Features
+
+* allow re-export of parameters in preview.js ([faa05ee](https://gitlab.coko.foundation///commit/faa05ee640c9150ffadfc211c6e16c10e971f6a2))
+
+
+### Bug Fixes
+
+* provide feedback on files found in logs ([4766b88](https://gitlab.coko.foundation///commit/4766b88b3683df443ebd22654dc9fcb010e6672c))
+
 ### [1.3.1](https://gitlab.coko.foundation///compare/v1.3.0...v1.3.1) (2021-04-29)
 
 

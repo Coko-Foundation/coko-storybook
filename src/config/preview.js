@@ -1,15 +1,11 @@
+/* eslint-disable import/prefer-default-export */
+
 import React from 'react'
 import { addDecorator } from '@storybook/react'
 import { createGlobalStyle, ThemeProvider } from 'styled-components'
 import { MemoryRouter } from 'react-router-dom'
+import get from 'lodash/get'
 
-/*
-  -- TO DO --
-
-  Hardcoded theme path is a requirement (unless we override locally)
-  We should move theme to the config, so that it can be grabbed from both
-  storybook and @coko/client
-*/
 // eslint-disable-next-line import/no-unresolved
 import theme from 'theme' // defined as alias in webpack
 
@@ -44,9 +40,20 @@ addDecorator(Story => (
   Run local preview.js file from app
 */
 
+let previewFileParameters = {}
+
 try {
+  // Load ./storybook/preview.js
   // eslint-disable-next-line import/no-unresolved, global-require
-  require('appPreview') // defined as alias in webpack
+  const preview = require('appPreview') // defined as alias in webpack
+
+  // Grab and re-export the parameters object if it exists
+  const params = get(preview, 'parameters')
+  if (params) previewFileParameters = params
 } catch (e) {
   console.error(e)
 }
+
+const parameters = previewFileParameters
+
+export { parameters }

@@ -48,6 +48,5 @@ try {
   // eslint-disable-next-line import/no-unresolved, global-require
   require('appPreview') // defined as alias in webpack
 } catch (e) {
-  // console.error(e)
-  console.warn('Local preview.js not found.')
+  console.error(e)
 }

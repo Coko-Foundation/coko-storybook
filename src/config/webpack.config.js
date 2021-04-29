@@ -1,6 +1,10 @@
 const path = require('path')
+const fs = require('fs')
+
 const cloneDeep = require('lodash/cloneDeep')
 const appRoot = require('app-root-path')
+
+const customThemePath = process.env.STORYBOOK_THEME_PATH
 
 module.exports = ({ config }) => {
   const clonedConfig = cloneDeep(config)
@@ -27,9 +31,29 @@ module.exports = ({ config }) => {
 
   clonedConfig.module.rules = [mjsRuleFix, ...clonedConfig.module.rules]
 
+  // look for local .storybook/preview.js file in project
+  const localPreviewPath = `${appRoot}/.storybook/preview.js`
+  const localPreviewExists = fs.existsSync(localPreviewPath)
+
+  if (localPreviewExists) {
+    /* eslint-disable-next-line no-console */
+    console.log('Custom preview file app found')
+  }
+
+  // look for theme file
+  const themePath = `${appRoot}${customThemePath || '/app/theme.js'}`
+  const themeExists = fs.existsSync(themePath)
+
+  if (!themeExists) {
+    throw new Error(`Theme file not found at ${themePath}!`)
+  }
+
   // define aliases so that you don't have to deal with dynamic imports
-  clonedConfig.resolve.alias.appPreview = `${appRoot}/.storybook/preview`
-  clonedConfig.resolve.alias.theme = `${appRoot}/app/theme`
+  clonedConfig.resolve.alias.appPreview = localPreviewPath
+  clonedConfig.resolve.alias.theme = themePath
+
+  // handle .storybook/preview.js file not existing gracefully
+  clonedConfig.resolve.fallback.appPreview = path.resolve(__dirname, 'noop')
 
   clonedConfig.resolve.fallback.assert = require.resolve('assert')
 

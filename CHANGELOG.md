@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.5.0](https://gitlab.coko.foundation///compare/v1.4.1...v1.5.0) (2021-05-08)
+
+
+### Features
+
+* add less support ([7170d21](https://gitlab.coko.foundation///commit/7170d2190ea625f3a2fdf52629faade61ad926e6))
+
 ### [1.4.1](https://gitlab.coko.foundation///compare/v1.4.0...v1.4.1) (2021-04-29)
 
 

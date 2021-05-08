@@ -4,7 +4,10 @@ const fs = require('fs')
 const cloneDeep = require('lodash/cloneDeep')
 const appRoot = require('app-root-path')
 
+const lessThemeMapper = require('./lessThemeMapper')
+
 const customThemePath = process.env.STORYBOOK_THEME_PATH
+const customUiFolderPath = process.env.CLIENT_UI_FOLDER_PATH
 
 module.exports = ({ config }) => {
   const clonedConfig = cloneDeep(config)
@@ -43,11 +46,19 @@ module.exports = ({ config }) => {
     console.log('No custom preview file found')
   }
 
+  // find ui folder path (so that you can import from 'ui')
+  const uiFolderPath = customUiFolderPath
+    ? `${appRoot}/app/${customUiFolderPath}`
+    : `${appRoot}/app/ui`
+
   // look for theme file
   const themePath = customThemePath
     ? `${appRoot}/${customThemePath}`
     : `${appRoot}/app/theme.js`
   const themeExists = fs.existsSync(themePath)
+
+  // eslint-disable-next-line import/no-dynamic-require, global-require
+  const theme = require(themePath)
 
   if (!themeExists) {
     throw new Error(`Theme file not found at ${themePath}!`)
@@ -59,11 +70,34 @@ module.exports = ({ config }) => {
   // define aliases so that you don't have to deal with dynamic imports
   clonedConfig.resolve.alias.appPreview = localPreviewPath
   clonedConfig.resolve.alias.theme = themePath
+  clonedConfig.resolve.alias.ui = uiFolderPath
 
   // handle .storybook/preview.js file not existing gracefully
   clonedConfig.resolve.fallback.appPreview = path.resolve(__dirname, 'noop')
 
   clonedConfig.resolve.fallback.assert = require.resolve('assert')
+
+  clonedConfig.module.rules.push({
+    test: /\.less$/,
+    use: [
+      {
+        loader: 'style-loader',
+      },
+      {
+        loader: 'css-loader', // translates CSS into CommonJS
+      },
+      {
+        loader: 'less-loader', // compiles Less to CSS
+        options: {
+          lessOptions: {
+            // override default (antd) less variables
+            modifyVars: lessThemeMapper(theme),
+            javascriptEnabled: true,
+          },
+        },
+      },
+    ],
+  })
 
   return clonedConfig
 }

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.6.0](https://gitlab.coko.foundation///compare/v1.5.0...v1.6.0) (2021-05-27)
+
+
+### Features
+
+* allow relative paths in story globs ([e6480a4](https://gitlab.coko.foundation///commit/e6480a45ddfb0cf0c6298794db48e25e83a58178))
+
 ## [1.5.0](https://gitlab.coko.foundation///compare/v1.4.1...v1.5.0) (2021-05-08)
 
 

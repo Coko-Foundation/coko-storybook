@@ -1,5 +1,6 @@
 /* eslint-disable import/no-dynamic-require, global-require */
 
+const path = require('path')
 const merge = require('lodash/merge')
 const appRoot = require('app-root-path')
 
@@ -22,6 +23,18 @@ let main
 
 try {
   const mainOverrides = require(`${appRoot}/.storybook/main.js`)
+
+  /**
+   * Paths are relative to ./storybook/main.js to keep compatibility with how
+   * storybook normally works. This maps the relative paths to absolute ones
+   * so that they get picked up.
+   */
+  if (mainOverrides.stories && Array.isArray(mainOverrides.stories)) {
+    mainOverrides.stories = mainOverrides.stories.map(relativePath =>
+      path.resolve(`${appRoot}/.storybook/${relativePath}`),
+    )
+  }
+
   main = merge(defaults, mainOverrides)
 } catch (e) {
   // console.error(e)

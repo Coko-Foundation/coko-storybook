@@ -1,5 +1,4 @@
 import React from 'react'
-import { addDecorator } from '@storybook/react'
 import { createGlobalStyle, ThemeProvider } from 'styled-components'
 import { MemoryRouter } from 'react-router-dom'
 
@@ -27,27 +26,39 @@ const GlobalStyle = createGlobalStyle`
   }
 `
 
-addDecorator(Story => (
-  <ThemeProvider theme={theme}>
-    <GlobalStyle />
-    <Story />
-  </ThemeProvider>
-))
-
-addDecorator(Story => (
-  <MemoryRouter>
-    <Story />
-  </MemoryRouter>
-))
-
 /*
   Run local preview.js file from app
 */
 
+let extraDecorators = []
+
 try {
   // eslint-disable-next-line import/no-unresolved, global-require
-  require('appPreview') // defined as alias in webpack
+  const preview = require('appPreview') // defined as alias in webpack
+
+  if (preview && preview.decorators) {
+    extraDecorators = preview.decorators
+  }
 } catch (e) {
   // console.error(e)
   console.warn('Local preview.js not found.')
 }
+
+const defaultDecorators = [
+  Story => (
+    <ThemeProvider theme={theme}>
+      <GlobalStyle />
+      <Story />
+    </ThemeProvider>
+  ),
+  Story => (
+    <MemoryRouter>
+      <Story />
+    </MemoryRouter>
+  ),
+]
+
+const allDecorators = [...defaultDecorators, ...extraDecorators]
+
+/* eslint-disable import/prefer-default-export */
+export const decorators = allDecorators

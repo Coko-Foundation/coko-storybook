@@ -11,6 +11,7 @@
   "license": "MIT",
   "scripts": {
     "cz": "git-cz",
+    "dev": "STORYBOOK_THEME_PATH='./dev/theme.js' sh ./src/runner.sh",
     "release": "standard-version"
   },
   "publishConfig": {
@@ -28,9 +29,10 @@
   },
   "dependencies": {
     "@babel/core": "^7.13.5",
-    "@storybook/addon-essentials": "^6.2.8",
-    "@storybook/builder-webpack5": "^6.2.8",
-    "@storybook/react": "^6.2.8",
+    "@storybook/addon-essentials": "^6.5.10",
+    "@storybook/builder-webpack5": "^6.5.10",
+    "@storybook/manager-webpack5": "^6.5.10",
+    "@storybook/react": "^6.5.10",
     "app-root-path": "^3.0.0",
     "assert": "^2.0.0",
     "babel-loader": "^8.2.2",
@@ -42,8 +44,13 @@
     "styled-components": "^5.2.3"
   },
   "devDependencies": {
-    "@coko/lint": "^0.0.2",
+    "@coko/client": "^0.0.31",
+    "@coko/lint": "0.0.2",
+    "antd": "^4.22.8",
     "standard-version": "^9.0.0"
+  },
+  "resolutions": {
+    "webpack": "5"
   },
   "bin": {
     "coko-storybook": "./src/runner.sh"

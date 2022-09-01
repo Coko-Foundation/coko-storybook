@@ -23,6 +23,8 @@ let main
 
 try {
   const mainOverrides = require(`${appRoot}/.storybook/main.js`)
+  /* eslint-disable-next-line no-console */
+  console.log('Custom main.js file found')
 
   /**
    * Paths are relative to ./storybook/main.js to keep compatibility with how

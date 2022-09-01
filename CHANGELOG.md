@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.7.0](https://gitlab.coko.foundation///compare/v1.6.0...v1.7.0) (2022-09-01)
+
+
+### Features
+
+* upgrade to storybook 6.5.10 ([a586ce3](https://gitlab.coko.foundation///commit/a586ce3f0ae694266beba8c1c97c12c13a28dd88))
+
 ## [1.6.0](https://gitlab.coko.foundation///compare/v1.5.0...v1.6.0) (2021-05-27)
 
 

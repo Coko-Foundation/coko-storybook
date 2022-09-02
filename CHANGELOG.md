@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.7.1](https://gitlab.coko.foundation///compare/v1.7.0...v1.7.1) (2022-09-02)
+
+
+### Bug Fixes
+
+* allow import statements in theme ([5e7a346](https://gitlab.coko.foundation///commit/5e7a34614a84ad9591958835fa65d73341971689))
+
 ## [1.7.0](https://gitlab.coko.foundation///compare/v1.6.0...v1.7.0) (2022-09-01)
 
 

@@ -1,17 +1,29 @@
+/* eslint-disable react/jsx-props-no-spreading */
+
 import React from 'react'
 import PropTypes from 'prop-types'
 import { th } from '@coko/client'
 import { Button as AntButton } from 'antd'
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 const StyledButton = styled(AntButton)`
-  background-color: ${th('colorPrimary')};
-  color: ${th('colorTextReverse')};
+  color: ${th('colorPrimary')};
+
+  ${props =>
+    props.type === 'primary' &&
+    css`
+      background-color: ${th('colorPrimary')};
+      color: ${th('colorTextReverse')};
+    `}
 `
 
 const Button = props => {
-  const { children, onClick } = props
-  return <StyledButton onClick={onClick}>{children}</StyledButton>
+  const { children, onClick, ...rest } = props
+  return (
+    <StyledButton onClick={onClick} {...rest}>
+      {children}
+    </StyledButton>
+  )
 }
 
 Button.propTypes = {
@@ -25,8 +37,12 @@ Button.defaultProps = {
   },
 }
 
-export const PrimaryButton = () => {
+export const NormalButton = () => {
   return <Button>Click me</Button>
+}
+
+export const PrimaryButton = () => {
+  return <Button type="primary">Click me</Button>
 }
 
 export default {

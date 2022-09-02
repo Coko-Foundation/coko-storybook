@@ -8,6 +8,7 @@ import get from 'lodash/get'
 
 // eslint-disable-next-line import/no-unresolved
 import theme from 'theme' // defined as alias in webpack
+import lessThemeMapper from './lessThemeMapper'
 
 const GlobalStyle = createGlobalStyle`
   body {
@@ -23,9 +24,19 @@ const GlobalStyle = createGlobalStyle`
   }
 `
 
+const LessVariablesRemapper = ({ theme: theTheme }) => {
+  if (window.less) {
+    const mapper = lessThemeMapper(theTheme)
+    window.less.modifyVars(mapper)
+  }
+
+  return null
+}
+
 addDecorator(Story => (
   <ThemeProvider theme={theme}>
     <GlobalStyle />
+    <LessVariablesRemapper theme={theme} />
     <Story />
   </ThemeProvider>
 ))

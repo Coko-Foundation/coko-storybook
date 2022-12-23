@@ -5,10 +5,11 @@ import { addDecorator } from '@storybook/react'
 import { createGlobalStyle, ThemeProvider } from 'styled-components'
 import { MemoryRouter } from 'react-router-dom'
 import get from 'lodash/get'
+import pickBy from 'lodash/pickBy'
 
 // eslint-disable-next-line import/no-unresolved
 import theme from 'theme' // defined as alias in webpack
-import lessThemeMapper from './lessThemeMapper'
+import { ConfigProvider } from 'antd'
 
 const GlobalStyle = createGlobalStyle`
   body {
@@ -23,22 +24,48 @@ const GlobalStyle = createGlobalStyle`
     }
   }
 `
-
-const LessVariablesRemapper = ({ theme: theTheme }) => {
-  if (window.less) {
-    const mapper = lessThemeMapper(theTheme)
-    window.less.modifyVars(mapper)
+const pxToNumConverter = value => {
+  if (typeof value === 'string') {
+    if (value.slice(-2) === 'px') return parseInt(value.slice(0, -2), 10)
   }
 
-  return null
+  return value
+}
+
+const mapper = {
+  borderRadius: pxToNumConverter(theme.borderRadius),
+  colorBgBase: theme.colorBackground,
+  colorTextBase: theme.colorText,
+  fontFamily: theme.fontInterface,
+  fontSize: pxToNumConverter(theme.fontSizeBase),
+  fontSizeHeading1: pxToNumConverter(theme.fontSizeHeading1),
+  fontSizeHeading2: pxToNumConverter(theme.fontSizeHeading2),
+  fontSizeHeading3: pxToNumConverter(theme.fontSizeHeading3),
+  fontSizeHeading4: pxToNumConverter(theme.fontSizeHeading4),
+  fontSizeHeading5: pxToNumConverter(theme.fontSizeHeading5),
+  fontSizeHeading6: pxToNumConverter(theme.fontSizeHeading6),
+  lineType: theme.borderStyle,
+  lineWidth: pxToNumConverter(theme.borderWidth),
+  motionUnit: theme.transitionDuration,
+  sizeUnit: pxToNumConverter(theme.gridUnit),
+}
+
+const filtered = pickBy(mapper, v => !!v)
+
+const mappedAntTheme = {
+  token: {
+    ...theme,
+    ...filtered,
+  },
 }
 
 addDecorator(Story => (
-  <ThemeProvider theme={theme}>
-    <GlobalStyle />
-    <LessVariablesRemapper theme={theme} />
-    <Story />
-  </ThemeProvider>
+  <ConfigProvider theme={mappedAntTheme}>
+    <ThemeProvider theme={theme}>
+      <GlobalStyle />
+      <Story />
+    </ThemeProvider>
+  </ConfigProvider>
 ))
 
 addDecorator(Story => (

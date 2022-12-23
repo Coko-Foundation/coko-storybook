@@ -38,11 +38,11 @@ Button.defaultProps = {
 }
 
 export const NormalButton = () => {
-  return <Button>Click me</Button>
+  return <Button>Click me!</Button>
 }
 
 export const PrimaryButton = () => {
-  return <Button type="primary">Click me</Button>
+  return <StyledButton type="primary">Click me</StyledButton>
 }
 
 export default {

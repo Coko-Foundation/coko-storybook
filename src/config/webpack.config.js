@@ -4,11 +4,6 @@ const fs = require('fs')
 const cloneDeep = require('lodash/cloneDeep')
 const appRoot = require('app-root-path')
 
-const AntDesignThemePlugin = require('antd-theme-webpack-plugin')
-
-const antdThemeVariables = require('./antdThemeVariables.js')
-// const lessThemeMapper = require('./lessThemeMapper')
-
 const customThemePath = process.env.STORYBOOK_THEME_PATH
 const customUiFolderPath = process.env.CLIENT_UI_FOLDER_PATH
 
@@ -79,45 +74,6 @@ module.exports = ({ config }) => {
   clonedConfig.resolve.fallback.appPreview = path.resolve(__dirname, 'noop')
 
   clonedConfig.resolve.fallback.assert = require.resolve('assert')
-
-  clonedConfig.module.rules.push({
-    test: /\.less$/,
-    use: [
-      {
-        loader: 'style-loader',
-      },
-      {
-        loader: 'css-loader', // translates CSS into CommonJS
-      },
-      {
-        loader: 'less-loader', // compiles Less to CSS
-        options: {
-          lessOptions: {
-            // override default (antd) less variables
-            // modifyVars: lessThemeMapper(theme),
-            javascriptEnabled: true,
-          },
-        },
-      },
-    ],
-  })
-
-  const antPath = path.join(path.dirname(require.resolve('antd')), '..')
-
-  const antPluginOptions = {
-    antDir: antPath,
-    // stylesDir: path.join(__dirname),
-    varFile: path.join(__dirname, 'variables.less'),
-    // varFile: antVariablesPath,
-    themeVariables: antdThemeVariables,
-    // indexFileName: 'index.html',
-    generateOnce: process.env.NODE_ENV === 'production',
-    // customColorRegexArray: [],
-  }
-
-  const themePlugin = new AntDesignThemePlugin(antPluginOptions)
-
-  config.plugins.push(themePlugin)
 
   return clonedConfig
 }

@@ -1,3 +1,3 @@
 module.exports = {
-  stories: [`../dev/fake.stories.js`],
+  stories: [`../dev/*.stories.js`],
 }

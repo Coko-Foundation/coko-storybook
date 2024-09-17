@@ -1,1 +1,1 @@
-Documentation can be found [here](https://dev.coko.foundation/?path=/docs/common-libraries-storybook--page).
+Documentation can be found [here](https://devdocs.coko.app/).
